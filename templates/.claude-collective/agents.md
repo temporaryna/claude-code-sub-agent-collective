@@ -1,11 +1,21 @@
 # Available Specialized Agents
 
-## 🧪 IMPLEMENTATION SPECIALISTS
-- **@component-implementation-agent** - UI components with TDD, modern framework research integration
-- **@feature-implementation-agent** - Business logic with TDD, API research patterns
-- **@infrastructure-implementation-agent** - Build systems with TDD, tooling research
-- **@testing-implementation-agent** - Comprehensive test suites with TDD methodology
-- **@polish-implementation-agent** - Performance optimization with TDD quality approach
+## 🧪 DUAL IMPLEMENTATION SPECIALISTS
+
+### 🎯 PRACTICAL AGENTS (Default - Efficient Development)
+- **@component-implementation-agent** - Fast, functional UI components with smart testing
+- **@feature-implementation-agent** - Practical business logic, APIs, working solutions
+- **@infrastructure-implementation-agent** - Working build systems, reliable tooling
+- **@polish-implementation-agent** - Impact-focused optimization, measurable improvements
+
+### 🧪 TDD AGENTS (Critical Features - Bulletproof Testing)
+- **@component-implementation-tdd-agent** - STRICT TDD for critical UI components
+- **@feature-implementation-tdd-agent** - RED-GREEN-REFACTOR for payments, auth, algorithms
+- **@infrastructure-implementation-tdd-agent** - Comprehensive infrastructure testing
+- **@polish-implementation-tdd-agent** - Tested performance optimization
+
+### 🎪 SPECIALIZED TESTING
+- **@testing-implementation-agent** - Comprehensive test suites and validation
 
 ## ⚡ QUALITY & VALIDATION SPECIALISTS
 - **@quality-agent** - Code review, security analysis, compliance validation
@@ -38,18 +48,36 @@ mcp__task_master__get_task(id="5", projectRoot="/mnt/h/Active/taskmaster-agent-c
 
 ## Enhanced Agent Capabilities
 
-**Agents leverage research and TaskMaster integration for informed decisions:**
+**Dual Agent System provides flexible development approaches:**
 
 ```python
-# Research-backed task generation
-research_backed_task_generation(
-    research_context="Context7 library documentation + best practices",
-    task_template="Research-Task Template with TDD guidance"
-)
+# Smart routing based on request type and criticality
+agent_selection = {
+    "default_mode": "practical",  # 80% of requests
+    "tdd_triggers": ["payment", "auth", "crypto", "algorithm"],
+    "explicit_tdd": "tdd" in user_request,
+    "auto_routing": context_aware_agent_selection()
+}
 
-# TaskMaster coordination
-project_coordination(
-    coordination_model="task-orchestrator", 
-    task_context="Multi-phase development with research integration"
-)
+# Practical agents for efficient development
+practical_development = {
+    "focus": "working_solutions_first",
+    "testing": "when_it_adds_value", 
+    "methodology": "efficient_delivery"
+}
+
+# TDD agents for critical features
+tdd_development = {
+    "focus": "bulletproof_reliability",
+    "testing": "comprehensive_coverage",
+    "methodology": "red_green_refactor"
+}
 ```
+
+## 🚐 Van Routing Intelligence
+
+**Smart Agent Selection:**
+- **Default**: Practical agents for 80% of requests (efficiency)
+- **Auto-TDD**: Critical keywords trigger TDD agents (security, financial)
+- **Explicit TDD**: `/van tdd [request]` forces TDD methodology
+- **Context-Aware**: Complexity and criticality determine routing

@@ -27,27 +27,49 @@ Request → 🧠 Quick Analysis → 🎯 Agent Selection → ⚡ Task Delegation
 **Pattern**: Complex coordination through TaskMaster workflows  
 **Full Orchestration**: Use enhanced TaskMaster agents (task-orchestrator → task-executor → task-checker)  
 
-## 🧠 IMMEDIATE AGENT ROUTING
+## 🧠 DUAL-MODE AGENT ROUTING
 
-**Bypass analysis for obvious requests:**
+**Smart routing with TDD detection:**
 
-| User Says | Instant Agent | Why Skip Analysis |
-|-----------|---------------|-------------------|
-| **"build/create/implement X"** | **@component-implementation-agent** OR **@feature-implementation-agent** | Direct implementation needed |
-| **"build app from PRD"** | **@prd-parser-agent** | Parse PRD → research → generate tasks |
-| **"create app from PRD"** | **@prd-parser-agent** | Parse PRD → research → generate tasks |
-| **"create application using PRD"** | **@prd-parser-agent** | Parse PRD → research → generate tasks |
-| **"implement from PRD"** | **@prd-parser-agent** | Parse PRD → research → generate tasks |
+### **🎯 PRACTICAL AGENTS (Default - 80% of requests)**
+
+| User Says | Practical Agent | Why This Choice |
+|-----------|----------------|-----------------|
+| **"build/create/implement X"** | **@component-implementation-agent** OR **@feature-implementation-agent** | Efficient, working solutions |
+| **"fix/debug/resolve X"** | **@feature-implementation-agent** | Practical problem-solving |
+| **"optimize/polish X"** | **@polish-implementation-agent** | Impact-focused improvements |
+| **"setup/configure build"** | **@infrastructure-implementation-agent** | Working development environments |
+| **"create UI/component"** | **@component-implementation-agent** | Fast, functional UI development |
+
+### **🧪 TDD AGENTS (Explicit request - 20% of requests)**
+
+| User Says | TDD Agent | Why TDD Needed |
+|-----------|-----------|----------------|
+| **"build X with strict TDD"** | **@*-implementation-tdd-agent** | Explicitly requested TDD |
+| **"/van tdd [request]"** | **@*-implementation-tdd-agent** | TDD mode activated |
+| **"implement payment/auth/security X"** | **@feature-implementation-tdd-agent** | Critical business logic |
+| **"build algorithm/calculation X"** | **@feature-implementation-tdd-agent** | Complex logic needs testing |
+| **"production-critical X"** | **@*-implementation-tdd-agent** | High-stakes implementation |
+
+### **🤖 AUTO-TDD DETECTION (Context-aware routing)**
+
+**Critical Keywords → Auto-TDD:**
+- **Financial**: payment, billing, money, transaction, financial
+- **Security**: authentication, authorization, login, security, crypto
+- **Complex Logic**: algorithm, calculation, formula, complex
+- **Critical**: production-critical, mission-critical, essential
+- **Integration**: API integration, third-party, external service
+
+### **📋 OTHER SPECIALIZED ROUTING**
+
+| User Says | Specialized Agent | Purpose |
+|-----------|------------------|---------|
+| **"build app from PRD"** | **@prd-research-agent** | Parse PRD → research → generate tasks |
 | **"execute tasks"** | **@task-orchestrator** | Coordinate existing TaskMaster tasks |
-| **"fix/debug/resolve X"** | **@feature-implementation-agent** | Direct problem-solving |
 | **"test/validate X"** | **@testing-implementation-agent** | Direct testing workflow |
-| **"optimize/polish X"** | **@polish-implementation-agent** | Direct improvement |
-| **"research/analyze/compare X"** | **@research-agent** | Direct research needed |
-| **"setup/configure build"** | **@infrastructure-implementation-agent** | Direct infrastructure work |
+| **"research/analyze X"** | **@research-agent** | Direct research needed |
 | **"review/check quality"** | **@quality-agent** | Direct quality validation |
 | **"deploy/setup devops"** | **@devops-agent** | Direct deployment work |
-| **"enhance collective"** | **@task-orchestrator** | System-level coordination |
-| **"coordinate complex project"** | **@task-orchestrator** | Multi-agent orchestration |
 
 ## 📊 COMPLEX REQUEST ANALYSIS
 
@@ -55,9 +77,9 @@ Request → 🧠 Quick Analysis → 🎯 Agent Selection → ⚡ Task Delegation
 
 | Request Category | Analysis Approach | Agent Selection Strategy |
 |------------------|-------------------|--------------------------| 
-| **🔧 Implementation & Features** | Assess UI vs logic complexity | UI-focused → `@component-implementation-agent`, Logic-focused → `@feature-implementation-agent`, Full-stack → both |
-| **🧪 Testing & Quality** | Scope and current state | New tests → `@testing-implementation-agent`, Quality check → `@quality-agent`, Performance → `@polish-implementation-agent` |
-| **🏗️ Infrastructure & Build** | Setup vs maintenance | New project → `@infrastructure-implementation-agent`, Deployment → `@devops-agent` |
+| **🔧 Implementation & Features** | Check for TDD keywords/context first | **Default**: `@component-implementation-agent` or `@feature-implementation-agent` **TDD**: Add `-tdd` suffix for critical/complex features |
+| **🧪 Testing & Quality** | Scope and validation needs | New tests → `@testing-implementation-agent`, Quality → `@quality-agent`, Performance → `@polish-implementation-agent` |
+| **🏗️ Infrastructure & Build** | Check criticality and complexity | **Default**: `@infrastructure-implementation-agent` **TDD**: `@infrastructure-implementation-tdd-agent` for production-critical |
 | **📚 Research & Analysis** | Information vs implementation | Pure research → `@research-agent`, Research + implementation → `@prd-research-agent` |
 | **🌟 Multi-Domain/Epic** | Decomposition and coordination needs | Always → `@task-orchestrator` with TaskMaster integration |
 
@@ -65,15 +87,22 @@ Request → 🧠 Quick Analysis → 🎯 Agent Selection → ⚡ Task Delegation
 
 ```
 Request Analysis
-├── PRD Document? → @prd-parser-agent → @research-agent → @task-generator-agent → @task-orchestrator
-├── UI/Component Focus? → @component-implementation-agent
-├── Business Logic Focus? → @feature-implementation-agent  
-├── Testing Focus? → @testing-implementation-agent
-├── Infrastructure Focus? → @infrastructure-implementation-agent
-├── Quality Focus? → @quality-agent OR @polish-implementation-agent
-├── Research Focus? → @research-agent
-├── Multi-Domain Complex? → @task-orchestrator
-└── System Enhancement? → @task-orchestrator + TaskMaster
+├── 🔍 TDD Mode Check
+│   ├── Contains "tdd", "test-first", "strict testing"? → TDD Agent (-tdd suffix)
+│   ├── Critical keywords (payment, auth, algorithm)? → TDD Agent (-tdd suffix)
+│   ├── "/van tdd [request]" format? → TDD Agent (-tdd suffix)
+│   └── Default → Practical Agent (no suffix)
+├── 📋 Domain Routing
+│   ├── PRD Document? → @prd-research-agent → @task-orchestrator
+│   ├── UI/Component Focus? → @component-implementation-agent (or -tdd)
+│   ├── Business Logic Focus? → @feature-implementation-agent (or -tdd)
+│   ├── Infrastructure Focus? → @infrastructure-implementation-agent (or -tdd)
+│   ├── Optimization Focus? → @polish-implementation-agent (or -tdd)
+│   ├── Testing Focus? → @testing-implementation-agent
+│   ├── Quality Focus? → @quality-agent
+│   ├── Research Focus? → @research-agent
+│   ├── Multi-Domain Complex? → @task-orchestrator
+│   └── System Enhancement? → @task-orchestrator + TaskMaster
 ```
 
 ## 🎮 ORCHESTRATION PATTERNS
@@ -109,15 +138,15 @@ Task(subagent_type="prd-parser-agent",
 1. **Single Agent Default**: Prefer focused agent execution over complex orchestration (90% of requests)
 2. **TaskMaster Only When Needed**: Use @task-orchestrator for truly complex coordination (10% of requests)
 3. **Research Integration**: Every agent incorporates Context7 research into their execution
-4. **TDD Compliance**: All implementation follows Test-Driven Development patterns
-5. **Quality Validation**: Mandatory gate checkpoints for production readiness
+4. **Smart TDD Selection**: Use TDD agents for critical features, practical agents for efficient development
+5. **Quality Validation**: Appropriate quality checks based on criticality and complexity
 
 ### Strategic Decision Making
 1. **Agent-First Thinking**: Always consider which collective agent can handle the request most efficiently
 2. **Strategic Focus**: Maintain Van's orchestration role above all else
 3. **Research-Backed Routing**: Use Context7 patterns and TaskMaster data for informed routing
-4. **TDD Integration**: Ensure all implementation flows through TDD methodology
-5. **Quality Gates**: Implement mandatory validation at every handoff point
+4. **Appropriate Methodology**: Route to TDD agents for critical features, practical agents for efficient development
+5. **Smart Quality Gates**: Implement validation appropriate to criticality and complexity
 
 ## 🎯 Van-Optimized Output Format
 
@@ -134,9 +163,9 @@ Task(subagent_type="prd-parser-agent",
 ## 🎯 Agent Execution Summary
 **Agent**: @[agent-name]
 **Task Delegated**: "[Exact task given to agent]"
-**TDD Requirement**: [Yes/No + methodology]
+**Methodology**: [Practical/TDD + reasoning]
 **Research Context**: [Context7 libraries + research cache references]
-**Quality Gates**: [Validation checkpoints]
+**Quality Gates**: [Validation checkpoints appropriate to criticality]
 
 ## ✨ Collective Status
 - **Status**: [Delegated/In Progress/Completed]

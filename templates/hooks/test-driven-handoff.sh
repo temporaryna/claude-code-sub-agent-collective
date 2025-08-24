@@ -116,12 +116,24 @@ echo "❌ CONTRACT VALIDATION FAILED: Empty agent output" >&2
         has_implementation=true
     fi
     
-    # Check for test evidence if implementation occurred
+    # Check for test evidence if implementation occurred (stricter for TDD agents)
     if [[ "$has_implementation" == "true" ]]; then
-        if ! echo "$output" | grep -qi -E "(test|spec|coverage|validation|verify)"; then
-            log "CONTRACT WARNING: Implementation detected without test mention"
-echo "⚠️  CONTRACT WARNING: Implementation completed without test validation" >&2
-echo "📋 RECOMMENDATION: Include test validation for implemented changes" >&2
+        if echo "$agent" | grep -qi "tdd-agent"; then
+            # Strict validation for TDD agents
+            if ! echo "$output" | grep -qi -E "(test|spec|coverage|validation|verify)"; then
+                log "TDD CONTRACT ERROR: TDD agent implementation without test validation"
+                echo "❌ TDD CONTRACT VIOLATION: TDD agent must include test validation" >&2
+                echo "📋 REQUIRED: TDD methodology demands test validation for all implementation" >&2
+                return 1
+            fi
+        else
+            # Flexible guidance for practical agents
+            if ! echo "$output" | grep -qi -E "(test|spec|coverage|validation|verify|quality|review)"; then
+                log "PRACTICAL GUIDANCE: Implementation without explicit quality validation"
+                echo "💡 GUIDANCE: Consider adding quality checks for implemented changes" >&2
+                echo "📋 SUGGESTION: Tests or reviews can help catch issues early" >&2
+                # Don't fail for practical agents
+            fi
         fi
     fi
     

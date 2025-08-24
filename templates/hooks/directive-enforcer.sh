@@ -18,23 +18,23 @@ CLAUDE_PROJECT_DIR=${CLAUDE_PROJECT_DIR:-"/mnt/h/Active/taskmaster-agent-claude-
 
 log "DIRECTIVE ENFORCEMENT TRIGGERED - Tool: $TOOL_NAME"
 
-# DIRECTIVE 1: NEVER IMPLEMENT DIRECTLY
-# Block direct implementation when hub-and-spoke pattern should be used
+# DIRECTIVE 1: SMART IMPLEMENTATION GUIDANCE
+# Guide users toward agent routing for complex tasks, but allow practical development
 check_direct_implementation() {
     local prompt="$1"
     local tool="$2"
     
     # Check for implementation-related activities
     if [[ "$tool" == "Write" || "$tool" == "Edit" || "$tool" == "MultiEdit" ]]; then
-        # Look for direct implementation phrases that violate hub-and-spoke
-        if echo "$prompt" | grep -qi -E "(implement|create.*code|write.*function|add.*feature|build.*component)"; then
+        # Look for complex implementation that would benefit from agent routing
+        if echo "$prompt" | grep -qi -E "(complex.*implementation|multi.*file.*changes|large.*feature|system.*wide)"; then
             # Check if this is coming from a specialized agent (allowed)
             if ! echo "$prompt" | grep -qi "@.*-agent"; then
-                log "DIRECTIVE 1 VIOLATION: Direct implementation detected without agent routing"
-                echo "❌ DIRECTIVE VIOLATION: Direct implementation attempted"
-                echo "🔄 REQUIRED ACTION: Route through @routing-agent for proper agent selection"
-                echo "📋 VIOLATION: NEVER IMPLEMENT DIRECTLY - Use hub-and-spoke pattern"
-                return 1
+                log "DIRECTIVE 1 GUIDANCE: Complex implementation - agent routing recommended"
+                echo "💡 GUIDANCE: Complex implementation detected"
+                echo "🚐 SUGGESTION: Consider using /van for intelligent agent routing"
+                echo "📋 BENEFIT: Agents provide specialized expertise and research integration"
+                # Don't block, just provide guidance
             fi
         fi
     fi
@@ -57,19 +57,29 @@ check_routing_protocol() {
     return 0
 }
 
-# DIRECTIVE 3: TEST-DRIVEN VALIDATION
-# Ensure handoffs include proper test validation
-check_test_driven_validation() {
+# DIRECTIVE 3: SMART QUALITY VALIDATION
+# Ensure appropriate quality measures based on criticality
+check_quality_validation() {
     local prompt="$1"
     local tool="$2"
     
-    # Check for handoff scenarios without test validation
+    # Check for handoff scenarios and suggest appropriate validation
     if echo "$prompt" | grep -qi -E "(handoff|hand.*off|transfer.*to|route.*to.*agent)"; then
-        if ! echo "$prompt" | grep -qi -E "(test|validate|verify|contract|quality.*gate)"; then
-            log "DIRECTIVE 3 WARNING: Handoff without explicit test validation mentioned"
-            echo "⚠️  TEST-DRIVEN WARNING: Handoff detected without test validation"
-            echo "📋 RECOMMENDATION: Include test contract validation in handoff"
-            # Don't block, just warn
+        # Check if this is a TDD agent (requires strict validation)
+        if echo "$prompt" | grep -qi "tdd-agent"; then
+            if ! echo "$prompt" | grep -qi -E "(test|validate|verify|contract|quality.*gate)"; then
+                log "DIRECTIVE 3 WARNING: TDD agent handoff requires test validation"
+                echo "⚠️  TDD VALIDATION: TDD agent handoff requires test contracts"
+                echo "📋 REQUIRED: Include test validation for TDD methodology"
+                # Don't block, just warn for TDD agents
+            fi
+        else
+            # For practical agents, just suggest quality measures
+            if ! echo "$prompt" | grep -qi -E "(quality|review|validate)"; then
+                log "DIRECTIVE 3 GUIDANCE: Practical agent handoff - quality review suggested"
+                echo "💡 GUIDANCE: Consider quality review for practical implementations"
+                # Optional guidance only
+            fi
         fi
     fi
     
@@ -107,7 +117,7 @@ main() {
         exit 1
     fi
     
-    check_test_driven_validation "$USER_PROMPT" "$TOOL_NAME"
+    check_quality_validation "$USER_PROMPT" "$TOOL_NAME"
     
     log "All directive checks passed for tool: $TOOL_NAME"
     return 0
